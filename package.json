@@ -1,0 +1,17 @@
+{
+  "name": "parabank-playwright-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright + TypeScript tests for the public ParaBank demo app, linked to Jira stories",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

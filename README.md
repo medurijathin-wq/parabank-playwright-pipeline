@@ -31,6 +31,17 @@ A personal portfolio project: end-to-end test automation for the public
 
 Work in progress. Updated as each piece is built and verified.
 
+| Jira | Tests written | Verified by a full run |
+|------|---------------|------------------------|
+| SCRUM-6 Register | 3 (happy path, required fields, duplicate username) | pending |
+| SCRUM-7 Login | 2 (valid login, log out) | pending |
+| SCRUM-8 Invalid login | 2 (wrong password, empty credentials) | pending |
+| SCRUM-9 to SCRUM-13 | not started | - |
+
+Expected messages and page behaviour in the tests were read from the live ParaBank site
+before writing the assertions. The type-check passes and Playwright discovers all 7 tests;
+the first full run is the next step.
+
 ## Getting started
 
 ```bash
@@ -39,4 +50,15 @@ npx playwright install chromium
 npx playwright test
 ```
 
-(Setup steps will be confirmed once the project is scaffolded.)
+Open the HTML report with `npm run report`. Tests are tagged with their Jira key, for example
+`npx playwright test --grep @SCRUM-7`.
+
+## Project layout
+
+```
+src/data/        test data factory (unique fake customers)
+src/pages/       page objects (locators and actions only, no assertions)
+src/fixtures/    custom fixtures, including a pre-registered customer
+tests/           specs, one describe block per Jira story
+.github/workflows/playwright.yml   CI: type-check, test, upload HTML report
+```
